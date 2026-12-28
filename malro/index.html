@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>다모아 말로접수 체험판</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="집주인이 마이크 버튼 하나를 누르고 말하면 매물 정보로 정리되는 부동산 매물 접수 화면 시안. 말하기, 정리된 내용 한 화면 확인, 접수 버튼 하나로 끝나고 접수 문자 미리보기와 다모아에 맡기면 좋은 점이 아래에 나온다. 흰 바탕에 짙은 먹색 글씨와 연보라 마이크 버튼. 음성 매물 접수, 간편 매물 등록 폼.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121117);--ink:light-dark(#17161c,#f2f0f7);--mute:light-dark(#6b6873,#a6a2b1);--line:light-dark(#e8e6ee,#2a2832);--soft:light-dark(#f5f4f8,#1c1b23);--acc:#8f7cf2;--acc2:light-dark(#efecff,#26223a);--warn:light-dark(#9a5b00,#e3b062)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip;letter-spacing:-.01em;word-break:keep-all}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:20px max(20px,env(safe-area-inset-left,0px)) 28px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:700;font-size:15px;letter-spacing:-.02em}
+.brand small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.proto{font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap}
+section{display:none;flex:1;flex-direction:column}
+section.on{display:flex}
+h1{font-size:clamp(34px,9vw,44px);line-height:1.1;margin:0;font-weight:800;letter-spacing:-.04em}
+.sub{color:var(--mute);font-size:17px;margin:12px 0 0}
+.who{display:inline-block;margin-top:34px;font-size:14px;font-weight:600;background:var(--acc2);color:light-dark(#4b3db8,#cfc6ff);border-radius:8px;padding:5px 10px}
+.micbox{flex:1;display:grid;place-items:center;text-align:center;padding:20px 0}
+.micbox>div{width:100%;display:flex;flex-direction:column;align-items:center}
+.micbox h1{margin-top:40px}
+.end{margin-top:auto;padding-top:24px}
+.c{text-align:center}
+.link{border:0;background:none;padding:10px 4px;color:var(--ink);font-weight:600;text-decoration:underline;font-size:13px}
+.proto{background:transparent}
+.mic{position:relative;width:min(56vw,210px);aspect-ratio:1;border-radius:50%;border:0;background:var(--acc);color:#fff;display:grid;place-items:center;box-shadow:0 18px 40px -14px #8f7cf2aa}
+.mic svg{width:34%;height:auto}
+.mic::before,.mic::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--acc);opacity:0}
+.listening .mic::before{animation:ring 1.8s ease-out infinite}
+.listening .mic::after{animation:ring 1.8s ease-out .9s infinite}
+@keyframes ring{from{transform:scale(1);opacity:.55}to{transform:scale(1.55);opacity:0}}
+.miclabel{margin-top:18px;text-align:center;font-weight:700;font-size:18px}
+.miclabel span{display:block;font-weight:500;font-size:14px;color:var(--mute)}
+.hint{background:var(--soft);border-radius:16px;padding:16px 18px;font-size:15px;color:var(--mute)}
+.hint b{color:var(--ink);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ghost{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:15px}
+.live{min-height:3em;font-size:19px;line-height:1.5;font-weight:600;margin:22px 0 0;letter-spacing:-.02em}
+.live .p{color:var(--mute)}
+.listening .live:empty::before{content:"듣고 있어요";color:var(--mute);font-weight:500}
+textarea{width:100%;min-height:150px;border:1px solid var(--line);background:var(--soft);border-radius:14px;padding:14px;font-size:17px;resize:vertical}
+.primary{width:100%;min-height:56px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:700;font-size:17px;margin-top:12px}
+.primary:disabled{opacity:.35}
+.small{font-size:13px;color:var(--mute);margin:10px 0 0}
+h2{font-size:28px;line-height:1.15;margin:26px 0 6px;font-weight:800;letter-spacing:-.035em}
+dl{margin:18px 0 0}
+.f{display:grid;grid-template-columns:5.4em minmax(0,1fr);align-items:center;gap:10px;padding:2px 0}
+dt{color:var(--mute);font-size:15px}
+dd{margin:0}
+dd input{width:100%;border:0;background:transparent;font-size:17px;font-weight:600;padding:10px 8px;border-radius:8px;text-align:right}
+dd input:focus{background:var(--soft);outline:2px solid var(--acc)}
+dd input::placeholder{color:var(--warn);font-weight:500;font-size:14px}
+.miss{white-space:pre-line;font-size:14px;color:var(--warn);margin:14px 0 0}
+details{margin-top:28px;text-align:left;width:100%;font-size:15px;color:var(--mute)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+details p{margin:0;background:var(--soft);border-radius:12px;padding:12px 14px;color:var(--ink)}
+.agree{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:14px;color:var(--mute)}
+.agree input{width:22px;height:22px;flex:none;accent-color:var(--acc);margin-top:1px}
+.check{width:72px;height:72px;border-radius:50%;background:var(--acc2);display:grid;place-items:center}
+.msg{margin-top:10px;line-height:1.75;font-size:16px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:15px;white-space:pre-line;background:var(--soft)}
+.msgh{font-size:13px;color:var(--mute);margin:22px 0 0;font-weight:600}
+.more{border-top:1px solid var(--line);padding-top:26px;margin-top:8px}
+.down{font-weight:800;font-size:22px;letter-spacing:-.03em;margin:0 0 6px}
+.perks{list-style:none;margin:0;padding:0}
+.perks li{padding:14px 0 14px 18px;border-bottom:1px solid var(--line);color:var(--mute);font-size:15px;position:relative}
+.perks li::before{content:"";position:absolute;left:0;top:22px;width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.perks b{display:block;color:var(--ink);font-size:17px;margin-bottom:2px}
+.cred{margin:18px 0 0;font-size:14px;font-weight:600;color:light-dark(#4b3db8,#cfc6ff);text-align:center}
+#s1 .micbox{min-height:calc(100svh - 80px)}
+.kakao{margin-top:18px;width:100%}.kakao p{margin:0;color:var(--warn);font-size:15px}.kakao a{display:grid;place-items:center;text-decoration:none}
+footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);line-height:1.6}
+@media(prefers-reduced-motion:reduce){.listening .mic::before,.listening .mic::after{animation:none;opacity:.4;transform:scale(1.2)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">다모아하우스</div>
+  <button class="proto" id="demo" title="예시 문장으로 체험">체험판 · 예시</button>
+</header>
+
+<section id="s1" class="on">
+  <div class="micbox"><div>
+    <button class="mic" id="mic" aria-label="눌러서 말하기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+    <h1>누르고 말하세요.</h1>
+    <p class="sub">다모아가 모두 받아적습니다.</p>
+    <p class="live" id="live"></p>
+    <div class="kakao" id="kakao" hidden><p>카카오톡 안에서는 마이크가 안 켜져요</p><a class="primary" id="ext" href="#">크롬으로 열어서 말하기</a></div>
+    <textarea id="txt" hidden placeholder="키보드의 마이크를 눌러 말하거나 적어주세요"></textarea>
+    <button class="primary" id="done" hidden>다 적었어요</button>
+  </div></div>
+  <div class="more" id="more">
+    <p class="down">다모아에 맡기시면</p>
+    <ul class="perks">
+      <li><b>11년 현장 경험으로 가격 상담</b>실거래가와 지금 나와 있는 매물을 같이 보고 알맞은 가격을 상담해요</li>
+      <li><b>직접 찍는 매물 콘텐츠</b>집마다 다른 구조와 조망 옵션을 현장에서 직접 담아요</li>
+      <li><b>매물에 맞는 홍보 채널</b>네이버부동산 블로그 인스타그램 다모아TV 중에서 집주인님과 상의해 정해요</li>
+      <li><b>상담 중인 손님과 연결</b>예산과 입주 조건이 맞는 손님께 먼저 소개해요</li>
+      <li><b>야간 상담과 임장</b>퇴근 후에 집 보러 오는 손님도 만날 수 있어요</li>
+    </ul>
+    <p class="cred">한국소비자평가 우수공인중개사 4회 연속<br>KB국민은행 시세협력업체</p>
+  </div>
+</section>
+
+<section id="s3">
+  <h2>이렇게 받아적었어요</h2>
+  <dl id="fields"></dl>
+  <p class="small">빠진 내용은 사장님이 전화로 여쭤봐요</p>
+  <div class="end">
+    <button class="primary" id="send">동의하고 접수하기</button>
+    <p class="small c">동·호수와 연락처는 매물 접수에만 쓰여요 · <button class="link" id="again">다시 말하기</button></p>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="check" style="margin-top:28px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8f7cf2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h2>접수됐어요</h2>
+  <p class="msgh">집주인님께 가는 문자</p>
+  <div class="msg" id="m1"></div>
+  <p class="small">체험판이라 저장하거나 보내지 않아요</p>
+  <div class="more" style="margin-top:30px">
+    <p class="down">다모아에 맡기시면</p>
+    <ul class="perks">
+      <li><b>11년 현장 경험으로 가격 상담</b>실거래가와 지금 나와 있는 매물을 같이 보고 알맞은 가격을 상담해요</li>
+      <li><b>직접 찍는 매물 콘텐츠</b>집마다 다른 구조와 조망 옵션을 현장에서 직접 담아요</li>
+      <li><b>매물에 맞는 홍보 채널</b>네이버부동산 블로그 인스타그램 다모아TV 중에서 집주인님과 상의해 정해요</li>
+      <li><b>상담 중인 손님과 연결</b>예산과 입주 조건이 맞는 손님께 먼저 소개해요</li>
+      <li><b>야간 상담과 임장</b>퇴근 후에 집 보러 오는 손님도 만날 수 있어요</li>
+    </ul>
+    <p class="cred">한국소비자평가 우수공인중개사 4회 연속<br>KB국민은행 시세협력업체</p>
+  </div>
+</section>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const S={step:'s1',text:'',data:null,typed:false};
+const show=id=>{S.step=id;document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)};
+
+/* 단지별 링크: #prugio 처럼 열면 단지가 미리 정해짐 */
+const LINKS={prugio:'디오션시티푸르지오',ecity1:'e편한세상디오션시티1차',ecity2:'e편한세상디오션시티2차',thesharp:'더샵디오션시티',umirin:'우미린센텀오션',luce:'디오션루체'};
+const preset=LINKS[location.hash.slice(1)]||'';
+
+
+const CX=[[/푸르지오/,'디오션시티푸르지오'],[/(이|e|E|이 )편한.*2차|디오션.*2차/,'e편한세상디오션시티2차'],[/(이|e|E)편한|디오션.*1차/,'e편한세상디오션시티1차'],[/그랑시엘/,'더샵그랑시엘'],[/프리미엘/,'더샵프리미엘'],[/더샵|더 샵/,'더샵디오션시티'],[/루체/,'디오션루체'],[/우미린/,'우미린센텀오션'],[/호수공원/,'군산호수공원아이파크'],[/레이크시티|아이파크/,'레이크시티아이파크'],[/아너스빌/,'경남아너스빌'],[/금호|어울림/,'나운금호어울림센트럴'],[/오투그란데/,'오투그란데']];
+const D={'영':0,'일':1,'이':2,'삼':3,'사':4,'오':5,'육':6,'칠':7,'팔':8,'구':9,'한':1,'두':2,'세':3,'네':4};
+const NAT={'한':1,'하나':1,'두':2,'둘':2,'세':3,'셋':3,'네':4,'넷':4,'다섯':5,'여섯':6,'일곱':7,'여덟':8,'아홉':9,'열':10};
+/* "3", "삼천", "오천", "2500", "이천오백" 같은 수를 숫자로 */
+function num(s){
+  if(!s)return 0;s=s.replace(/[,\s]/g,'');
+  if(/^\d+$/.test(s))return +s;
+  let t=0,c=0;
+  for(const ch of s){
+    if(/\d/.test(ch)){c=c*10+ +ch;continue}
+    if(ch in D){c=D[ch];continue}
+    const u={'십':10,'백':100,'천':1000}[ch];
+    if(u){t+=(c||1)*u;c=0}
+  }
+  return t+c;
+}
+const K='[0-9일이삼사오육칠팔구십백천,\\s]+?';
+/* 금액을 만원 단위로 */
+function money(s){
+  let m=s.match(/(\d{1,2}|[일이삼사오육칠팔구십]+)\s*억\s*(\d{1,4}\s*천?|(?:[일이삼사오육칠팔구]?천)?\s*(?:[일이삼사오육칠팔구]?백)?)/);
+  if(m)return num(m[1])*10000+num((m[2]||'').trim());
+  m=s.match(/(\d{1,4}|[일이삼사오육칠팔구십백천]+)\s*(천만|천|만)/);
+  if(m){let r=num(m[1]);if(m[2].startsWith('천')&&!/천/.test(m[1]))r*=1000;return r}
+  m=s.match(/(\d{2,5})/);return m?+m[1]:0;
+}
+function won(v){if(!v)return'';const e=Math.floor(v/10000),r=v%10000;return (e?e+'억':'')+(r?(e?' ':'')+r+'만원':(e?'':'만원'))+(e&&!r?'':'')}
+function parse(t){
+  const o={cx:preset,dongho:'',type:'',price:'',opt:'',move:'',size:'',tel:''};
+  for(const[r,n]of CX)if(r.test(t)){o.cx=n;break}
+  const dg=t.match(/(\d{3,4})\s*동/),ho=t.match(/(\d{3,4})\s*호/);
+  o.dongho=[dg&&dg[1]+'동',ho&&ho[1]+'호'].filter(Boolean).join(' ');
+  const pm=t.match(/(\d{2})\s*평/);if(pm)o.size=pm[1]+'평';
+  if(/월세|보증금/.test(t))o.type='월세';else if(/전세/.test(t))o.type='전세';else if(/팔|매매|매도|내놓/.test(t))o.type='매매';
+  if(o.type==='월세'){
+    const b=t.match(/보증금\s*([^에,]+?)(에|이고|,|\s월)/),w=t.match(/월\s*([0-9일이삼사오육칠팔구십백]+)\s*(만)?/);
+    const bv=b?money(b[1]+(/[만억천]/.test(b[1])?'':'만')):0;
+    o.price=[bv?'보증금 '+won(bv):'',w?'월 '+num(w[1])+'만원':''].filter(Boolean).join(' / ');
+  }else{const v=money(t.replace(/\d{3,4}\s*[동호]/g,''));if(v>=1000)o.price=won(v)}
+  const ops=[];
+  const ac=t.match(/에어컨\s*(\d+|한|두|세|네|다섯|여섯|일곱|여덟|아홉|열)?\s*(대|개)?/);
+  if(ac)ops.push((/시스템/.test(t)?'시스템에어컨':'에어컨')+(ac[1]?' '+(NAT[ac[1]]||ac[1])+'대':''));
+  [[/식기세척기|식세기/,'식기세척기'],[/중문/,'중문'],[/줄눈/,'줄눈'],[/인덕션/,'인덕션'],[/붙박이/,'붙박이장'],[/드레스룸/,'드레스룸'],[/확장/,'확장'],[/탄성/,'탄성코트'],[/도배/,'도배'],[/올수리|리모델링|인테리어/,'수리됨'],[/냉장고/,'냉장고']].forEach(([r,n])=>r.test(t)&&ops.push(n));
+  o.opt=ops.join(' · ');
+  if(/즉시|바로|언제든/.test(t))o.move='즉시 입주';
+  else{const mv=t.match(/(\d{1,2}|[일이삼사오육칠팔구십]+)\s*월\s*(초|중순|말)?/);if(mv&&!/월세/.test(mv[0]+t.slice(t.indexOf(mv[0])+mv[0].length,t.indexOf(mv[0])+mv[0].length+1)))o.move=num(mv[1])+'월'+(mv[2]?' '+mv[2]:'')+' 협의'}
+  const tel=t.replace(/[\s-]/g,'').match(/01[016789]\d{7,8}/);if(tel)o.tel=tel[0].replace(/(\d{3})(\d{3,4})(\d{4})/,'$1-$2-$3');
+  return o;
+}
+const F=[['cx','아파트'],['dongho','동·호수'],['type','거래'],['price','가격'],['size','평형'],['opt','옵션'],['move','입주'],['tel','연락처']];
+function review(){
+  S.data=S.data||parse(S.text);
+  const shown=F.filter(([k])=>S.data[k]);
+  $('fields').innerHTML=(shown.length?shown:F.slice(0,4)).map(([k,l])=>`<div class="f"><dt><label for="f_${k}">${l}</label></dt><dd><input id="f_${k}" data-k="${k}" placeholder="눌러서 적기"></dd></div>`).join('');
+  F.forEach(([k])=>{const e=$('f_'+k);if(e)e.value=S.data[k]||''});
+  show('s3');
+}
+$('fields').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){S.data[k]=e.target.value.trim();snap()}});
+
+/* 말하기: 마이크를 한 번 누르면 듣고, 다시 누르면 끝 */
+let live='',fin='',demoT=null,on=false,rec=null;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const UA=navigator.userAgent,inKakao=/KAKAOTALK/i.test(UA),inApp=inKakao||/NAVER|Instagram|FBAN|FBAV|Line\//i.test(UA);
+if(inApp){
+  const url=location.href;
+  $('ext').href=inKakao?'kakaotalk://web/openExternal?url='+encodeURIComponent(url):(/Android/i.test(UA)?'intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end':url);
+}
+function makeRec(){
+  const r=new SR();r.lang='ko-KR';r.interimResults=true;r.continuous=true;
+  r.onresult=e=>{live='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)fin+=(fin?' ':'')+t.trim();else live+=t}paint()};
+  r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){on=false;noMic()}};
+  r.onend=()=>{if(on){on=false;finish()}};
+  return r;
+}
+function noMic(){box().classList.remove('listening');if(inApp){$('kakao').hidden=false}else typedMode()}
+function paint(){const p=$('live');p.textContent=fin;if(live){const s=document.createElement('span');s.className='p';s.textContent=(fin?' ':'')+live;p.appendChild(s)}}
+const box=()=>$('mic').closest('.micbox');
+function reset1(){on=false;fin='';live='';paint();S.typed=false;box().classList.remove('listening');$('txt').hidden=true;$('done').hidden=true;$('txt').value=''}
+function typedMode(){S.typed=true;on=false;box().classList.remove('listening');$('txt').hidden=false;$('done').hidden=false;$('txt').focus()}
+$('mic').addEventListener('click',()=>{
+  if(on){finish();return}
+  if(S.typed){finish();return}
+  reset1();
+  if(inApp){noMic();return}
+  if(SR){try{rec=makeRec();rec.start();on=true;box().classList.add('listening')}catch(e){noMic()}}
+  else noMic();
+});
+$('done').addEventListener('click',finish);
+$('demo').addEventListener('click',()=>{
+  show('s1');reset1();on=true;box().classList.add('listening');
+  const w='사장님 저 푸르지오 103동 1502호인데요 3억 5천에 팔고 싶어요 에어컨 다섯 대 있고 2월쯤 이사 가능해요'.split(' ');let i=0;
+  clearInterval(demoT);demoT=setInterval(()=>{if(i>=w.length){clearInterval(demoT);setTimeout(()=>{if(on){on=false;finish()}},700);return}fin+=(i?' ':'')+w[i++];paint()},240);
+});
+async function finish(){
+  clearInterval(demoT);const was=on;on=false;
+  if(rec&&was){try{rec.stop()}catch(e){};await new Promise(r=>setTimeout(r,400))}
+  box().classList.remove('listening');
+  S.text=S.typed?$('txt').value.trim():(fin+(live?' '+live:'')).trim();
+  if(!S.text)return;
+  S.data=null;review();snap();
+}
+$('again').addEventListener('click',()=>{reset1();show('s1')});
+function callTime(){
+  const n=new Date(),h=n.getHours()+(n.getMinutes()>30?2:1),ap=x=>x===12?'낮 12시':(x<12?'오전 ':'오후 ')+(x>12?x-12:x)+'시';
+  if(n.getHours()<9)return '오늘 오전 10시';
+  if(h<=18)return '오늘 '+ap(h);
+  return '내일 오전 10시';
+}
+$('send').addEventListener('click',()=>{
+  const d=S.data;
+  const dh=[d.cx,d.dongho].filter(Boolean).join(' ')||'매물';
+  $('m1').textContent=`${dh}\n매물 접수 잘 받았습니다^^\n세부사항 확인차 ${callTime()}쯤 연락드릴게요.\n좋은 하루 되시고 고맙습니다 😊\n군산다모아하우스 유주희`;
+  show('s4');snap();
+});
+
+function snap(){}
+}
+</script>
+</body>
+</html>
