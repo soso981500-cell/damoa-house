@@ -6,8 +6,8 @@ OUT = '/home/user/damoa-house'
 BASE = 'https://soso981500-cell.github.io/damoa-house/'
 TEL = '010-6471-9811'
 TODAY = datetime.date(2026, 12, 28).isoformat()
-YT = 'https://www.youtube.com/results?search_query=군산+다모아TV'
-SAME = ['https://blog.naver.com/soso9815', 'https://www.instagram.com/damoa_9811/']
+YT = 'https://www.youtube.com/@damoa_9811'
+SAME = ['https://blog.naver.com/soso9815', 'https://www.instagram.com/damoa_9811/', 'https://www.youtube.com/@damoa_9811']
 
 AGENT = {
  "@context": "https://schema.org", "@type": "RealEstateAgent", "@id": BASE + "#agent",
@@ -84,7 +84,7 @@ def footer(r):
  대표 공인중개사 유주희 · 등록번호 45130-2015-00087<br>
  전북특별자치도 군산시 궁포2로 20 디오션시티푸르지오상가 15호<br>
  사전 예약 시 퇴근 후 저녁 현장 안내<br>
- <a href="https://blog.naver.com/soso9815">네이버 블로그</a> · <a href="https://www.instagram.com/damoa_9811/">인스타그램</a> · <a href="https://map.naver.com/p/search/군산다모아하우스">네이버 지도</a>
+ <a href="https://blog.naver.com/soso9815">네이버 블로그</a> · <a href="https://www.instagram.com/damoa_9811/">인스타그램</a> · <a href="{YT}">다모아TV 유튜브</a> · <a href="https://map.naver.com/p/search/군산다모아하우스">네이버 지도</a>
  <p class="note">이 자료는 일반적인 확인 사항이에요. 실제 계약은 집과 조건마다 달라서 꼭 담당 중개사와 함께 확인하세요. 대출 세금 법령 지원 요건은 시점과 개인의 조건에 따라 달라질 수 있습니다.</p>
 </div></footer>
 '''
