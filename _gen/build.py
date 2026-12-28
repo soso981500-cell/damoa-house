@@ -31,6 +31,13 @@ FAQ = [
  ('안전한 전세는 어떻게 고르나요?', '전세는 집이 좋은지보다 보증금이 안전한지가 먼저예요. 등기부등본 근저당과 전세보증보험 가입 여부부터 확인하고 임차권등기가 남은 집은 피하세요.'),
 ]
 
+BLOG = [
+ ('2026.12.23', '부동산상식', '전세 만기 계약서 다시 써야 할까요? 묵시적 갱신 계약갱신요구권 합의 갱신 차이', '"사장님 혹시 세입자분 전화 왔어요?" 만기 앞둔 임대인 임차인 양쪽 다 이 질문이 많으시더라고요.', 'https://blog.naver.com/soso9815/224527272692'),
+ ('2026.12.16', '군산소식', '2026년 12월 군산 부동산 시장 분석 아파트 매매 전월세 거래 동향', '올해 군산에서 가장 많이 거래된 단지 어딜까요? 1년 거래량을 쭉 보니까 신축 vs 인프라 선호도가 보이네요.', 'https://blog.naver.com/soso9815/224518405031'),
+ ('2026.12.12', '부동산상식', '현금 6000만 원으로 군산 3억대 아파트 살 수 있을까?', '"사장님 제가 지금 현금 가진 게 6000만 원 있거든요." 신혼집 구하시는 분들께 자주 듣는 질문이에요.', 'https://blog.naver.com/soso9815/224513213543'),
+ ('2026.11.24', '대출', '보금자리론 대출조건 금리 한도 예상대출조회 직접 해봤어요', '집 살 때 대출이 가장 어렵죠? 시중은행 2금융권 보험 순으로 확인하면 대출 가능한 곳 하나는 나와요.', 'https://blog.naver.com/soso9815/224489456191'),
+]
+
 def esc(t):
     return t.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 
@@ -67,7 +74,7 @@ def head(title, desc, path, r, extra=''):
 '''
 
 def header(r, on=False):
-    return f'''<header id="hd"><div class="w"><a class="logo" href="{r}">DAMOA HOUSE</a><nav><a href="{r}check/">365일</a><a href="{r}#about">대표 소개</a><a href="{r}#faq">자주 묻는 질문</a><a class="call" href="tel:01064719811">{TEL}</a></nav></div></header>
+    return f'''<header id="hd"><div class="w"><a class="logo" href="{r}">다모아하우스<small>군산</small></a><nav><a href="{r}check/">365일</a><a href="{r}#about">대표</a><a href="https://blog.naver.com/soso9815">블로그</a><a class="call" href="tel:01064719811">전화</a></nav></div></header>
 '''
 
 def footer(r):
@@ -92,7 +99,11 @@ def cards_with_tabs(r):
     js = "<script>{const t=document.getElementById('tabs');t.addEventListener('click',e=>{const c=e.target.dataset.c;if(!c)return;for(const b of t.children)b.setAttribute('aria-pressed',b.dataset.c===c);for(const a of document.querySelectorAll('#grid a'))a.hidden=!(c==='전체'||a.dataset.c===c)})}</script>"
     return f'<div class="tabs" id="tabs">{tabs}</div><div class="list" id="grid">{rows}</div>{js}'
 
-HOME_PICK = [1, 4, 5, 10, 12]
+HOME_PICK = [1, 3, 4, 5, 10, 12]
+
+def rcard(b, r):
+    return f'<a class="rc" href="{r}check/{b["slug"]}/"><span class="k">{b["n"]:02d} · {b["cat"]}</span><h3>{esc(b["q"])}</h3><p>{esc(b["a"])}</p><span class="go">읽기 →</span></a>'
+
 
 def home():
     r = './'
@@ -103,57 +114,43 @@ def home():
              '', r, ld(AGENT) + ld(faq_ld))
     faqs = ''.join(f'<details{"" if i else " open"}><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for i, (q, a) in enumerate(FAQ))
     byn = {x['n']: x for x in B}
-    picks = ''.join(row(byn[n], r) for n in HOME_PICK)
+    picks = ''.join(rcard(byn[n], r) for n in HOME_PICK)
+    posts = ''.join(f'<a class="bp" href="{u}"><span class="k">{d} · {c}</span><b>{esc(t)}</b><span class="ex">{esc(e)}</span></a>' for d, c, t, e, u in BLOG)
+    rows3 = ''.join(f'<a class="sc" href="{r}check/{byn[n]["slug"]}/"><span class="num">{n:02d}</span><span class="k">{byn[n]["cat"]}</span><h3>{esc(byn[n]["q"])}</h3><span class="go">읽기</span></a>' for n in HOME_PICK)
+    posts = ''.join(f'<a class="bp" href="{u}"><span class="k">{d}</span><b>{esc(t)}</b></a>' for d, c, t, e, u in BLOG[:3])
     body = f'''<body>
 {header(r)}
 <main>
-<div class="hero"><div class="w grid2">
- <div>
-  <p class="eb">현장에서 답을 찾는 다모아</p>
-  <h1>큰 자산일수록<br><em>현장을 아는 사람</em>에게</h1>
-  <p class="sub">억대 거래는 한 번의 판단이 오래 남습니다. 군산 전지역 아파트와 상가를 대표 공인중개사가 직접 보고 직접 안내합니다.</p>
-  <div class="cred">
-   <div><span>군산부동산 경력</span><b>11년</b></div>
-   <div><span>한국소비자평가 우수공인중개사</span><b>4회 연속</b></div>
-   <div><span>KB국민은행</span><b>시세협력업체</b></div>
-  </div>
-  <div class="btns"><a class="btn f" href="tel:01064719811">상담 예약 {TEL}</a><a class="btn" href="check/">계약 전 체크 보기</a></div>
-  <p class="nt">퇴근 후 저녁 현장 안내 · 고객 상황부터 먼저 듣습니다</p>
- </div>
- <div class="ph"><img src="assets/office-wide.jpg" alt="군산 디오션시티푸르지오상가 군산다모아하우스 사무실" width="966" height="730"></div>
+<div class="hero"><div class="w">
+ <p class="eb">군산 전지역 아파트 · 상가</p>
+ <h1>큰 자산일수록<br>현장을 아는<br>사람에게</h1>
+ <p class="sub">억대 거래는 한 번의 판단이 오래 남습니다.<br>대표 공인중개사가 직접 보고 직접 안내합니다.</p>
+ <a class="btn f" href="tel:01064719811">상담 예약하기</a>
+ <ul class="cred"><li>군산부동산 11년</li><li>한국소비자평가 우수공인중개사 4회 연속</li><li>KB국민은행 시세협력업체</li></ul>
 </div></div>
-<section id="b365"><div class="w nr">
- <p class="eb">현장에서 답을 찾는 365일</p>
- <h2 class="h2">도장 찍기 전에<br>이것만 물어보세요</h2>
- <p class="lead">11년 현장에서 챙겨온 순서를 질문 하나씩 나눠 담았어요. 집 보러 갈 때 폰으로 켜 두세요.</p>
- <div class="list">{picks}</div>
- <a class="more" href="check/">{len(B)}개 전부 보기 →</a>
+<section class="s365"><div class="w">
+ <div class="sh"><p class="eb">현장에서 답을 찾는 365일</p><h2 class="h2">도장 찍기 전에<br>이것만 물어보세요</h2></div>
+ <div class="scroll" tabindex="0" aria-label="365일 글 목록">{rows3}<a class="sc all" href="check/"><span class="num">{len(B)}</span><h3>전부 보기</h3><span class="go">목록</span></a></div>
+ <p class="hint2">옆으로 넘겨 보세요</p>
 </div></section>
-<section class="me" id="about"><div class="w">
- <div><p class="eb">대표 공인중개사</p><img src="assets/profile.jpg" alt="군산다모아하우스 대표 공인중개사 유주희" width="112" height="112"></div>
- <div>
-  <h2 class="h2">군산에서 11년<br>현장만 다녔습니다</h2>
-  <p class="lead" style="margin:0">지인의 지인 소개로 운영되는 사무실이에요. 소개로 오시는 분이 더 많습니다.</p>
-  <div class="line">
-   <div><b>2014</b><span>공인중개사 자격 취득</span></div>
-   <div><b>2년</b><span>수송동 사무실</span></div>
-   <div><b>9년</b><span>디오션시티 지금 자리</span></div>
-  </div>
-  <p class="quote">"나중에 팔기 어려운 아파트는<br>처음부터 권하지 않습니다."<small>군산다모아 유주희</small></p>
- </div>
+<section class="quote-s" id="about"><div class="w">
+ <p class="big-q">“나중에 팔기 어려운 아파트는<br>처음부터 권하지 않습니다.”</p>
+ <p class="sign">유주희 <span>대표 공인중개사</span></p>
+ <p class="bio">2014년 자격 취득 · 수송동 2년 · 디오션시티 9년.<br>지인의 지인 소개로 운영되는 사무실이에요. 소개로 오시는 분이 더 많습니다.<br>퇴근 후 저녁 현장 안내도 미리 말씀 주시면 됩니다.</p>
 </div></section>
-<section id="faq" class="faq"><div class="w nr">
- <p class="eb">자주 묻는 질문</p>
- <h2 class="h2">상담 때 제일 많이<br>듣는 질문</h2>
+<section class="s-blog"><div class="w">
+ <div class="sh"><p class="eb">사장님 블로그</p><h2 class="h2">상담 때 받은 질문을<br>글로 풀어 둡니다</h2></div>
+ <div class="blist">{posts}</div>
+ <a class="more" href="https://blog.naver.com/soso9815">블로그에서 더 읽기</a>
+</div></section>
+<section id="faq" class="faq"><div class="w">
+ <div class="sh"><p class="eb">자주 묻는 질문</p></div>
  {faqs}
 </div></section>
-<section><div class="w nr">
- <p class="eb">매물은 여기서 먼저</p>
- <div class="ch">
-  <a href="https://blog.naver.com/soso9815"><b>네이버 블로그</b><span>매물 · 계약후기 · 11년째 운영</span></a>
-  <a href="https://www.instagram.com/damoa_9811/"><b>인스타그램</b><span>매물 릴스 · 군산 정보</span></a>
-  <a href="{YT}"><b>다모아TV</b><span>아파트 상가 현장 영상</span></a>
- </div>
+<section class="last"><div class="w">
+ <h2 class="h2">집 보러 가기 전에<br>먼저 전화 주세요</h2>
+ <a class="btn f" href="tel:01064719811">{TEL}</a>
+ <p class="links"><a href="https://blog.naver.com/soso9815">네이버 블로그</a><a href="https://www.instagram.com/damoa_9811/">인스타그램</a><a href="{YT}">다모아TV</a></p>
 </div></section>
 </main>
 {footer(r)}
