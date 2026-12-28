@@ -57,40 +57,42 @@ def head(title, desc, path, r, extra=''):
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}assets/office.jpg">
-<meta name="theme-color" content="#141217">
+<meta name="theme-color" content="#0f1218">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600&display=swap">
 <link rel="stylesheet" href="{r}assets/site.css">
 {extra}
 </head>
 '''
 
 def header(r, on=False):
-    return f'''<header id="hd"{' class="on"' if on else ''}><div class="w"><a class="logo" href="{r}">다.모.아 HOUSE<i>군산다모아하우스</i></a><nav><a href="{r}check/">365일</a><a href="{r}#about">대표 소개</a><a href="{r}#faq">자주 묻는 질문</a><a class="call" href="tel:01064719811">전화 상담</a></nav></div></header>
+    return f'''<header id="hd"><div class="w"><a class="logo" href="{r}">DAMOA HOUSE</a><nav><a href="{r}check/">365일</a><a href="{r}#about">대표 소개</a><a href="{r}#faq">자주 묻는 질문</a><a class="call" href="tel:01064719811">{TEL}</a></nav></div></header>
 '''
 
 def footer(r):
     return f'''<footer><div class="w">
  군산다모아하우스 공인중개사사무소
  <a class="t" href="tel:01064719811">{TEL}</a>
- 대표 유주희 · 등록번호 45130-2015-00087<br>
+ 대표 공인중개사 유주희 · 등록번호 45130-2015-00087<br>
  전북특별자치도 군산시 궁포2로 20 디오션시티푸르지오상가 15호<br>
- 전화 상담 · 사전 예약 시 야간 현장 안내<br>
+ 사전 예약 시 퇴근 후 저녁 현장 안내<br>
  <a href="https://blog.naver.com/soso9815">네이버 블로그</a> · <a href="https://www.instagram.com/damoa_9811/">인스타그램</a> · <a href="https://map.naver.com/p/search/군산다모아하우스">네이버 지도</a>
- <p class="note">이 자료는 일반적인 확인 사항이에요. 실제 계약은 집과 조건마다 달라서 꼭 담당 중개사와 함께 확인하세요. 대출·세금·법령·지원 요건은 시점과 개인의 조건에 따라 달라질 수 있습니다.</p>
+ <p class="note">이 자료는 일반적인 확인 사항이에요. 실제 계약은 집과 조건마다 달라서 꼭 담당 중개사와 함께 확인하세요. 대출 세금 법령 지원 요건은 시점과 개인의 조건에 따라 달라질 수 있습니다.</p>
 </div></footer>
-<div class="dock"><a href="tel:01064719811">전화 상담 {TEL}</a></div>
-<script>{{const h=document.getElementById('hd');if(!h.classList.contains('on')){{const s=()=>h.classList.toggle('on',scrollY>40);addEventListener('scroll',s,{{passive:true}});s()}}}}</script>
 '''
 
-def card(b, r, hot=False):
-    return f'<a class="blk{" hot" if hot else ""}" href="{r}check/{b["slug"]}/"><span class="n">{b["n"]:02d}</span><div><div class="c">{b["cat"]}</div><h3>{esc(b["q"])}</h3></div></a>'
+def row(b, r):
+    return f'<a data-c="{b["cat"]}" href="{r}check/{b["slug"]}/"><span class="n">{b["n"]:02d}</span><span class="q"><small>{b["cat"]}</small>{esc(b["q"])}</span><span class="ar">→</span></a>'
 
 def cards_with_tabs(r):
     cats = ['전체', '살 때', '팔 때', '전세', '상가']
     tabs = ''.join(f'<button type="button" aria-pressed="{"true" if c=="전체" else "false"}" data-c="{c}">{c}</button>' for c in cats)
-    grid = ''.join(card(b, r, b['n'] == 10).replace('<a ', f'<a data-c="{b["cat"]}" ', 1) for b in B)
-    js = "<script>{const t=document.getElementById('tabs');t.addEventListener('click',e=>{const c=e.target.dataset.c;if(!c)return;for(const b of t.children)b.setAttribute('aria-pressed',b.dataset.c===c);for(const a of document.querySelectorAll('#grid .blk'))a.hidden=!(c==='전체'||a.dataset.c===c)})}</script>"
-    return f'<div class="tabs" id="tabs">{tabs}</div><div class="grid" id="grid">{grid}</div>{js}'
+    rows = ''.join(row(b, r) for b in B)
+    js = "<script>{const t=document.getElementById('tabs');t.addEventListener('click',e=>{const c=e.target.dataset.c;if(!c)return;for(const b of t.children)b.setAttribute('aria-pressed',b.dataset.c===c);for(const a of document.querySelectorAll('#grid a'))a.hidden=!(c==='전체'||a.dataset.c===c)})}</script>"
+    return f'<div class="tabs" id="tabs">{tabs}</div><div class="list" id="grid">{rows}</div>{js}'
+
+HOME_PICK = [1, 4, 5, 10, 12]
 
 def home():
     r = './'
@@ -100,29 +102,35 @@ def home():
              '현장에서 답을 찾는 다모아. 군산부동산 11년 경력 대표 공인중개사 유주희가 군산 전지역 아파트와 상가 매매 전세 임대를 직접 안내합니다. 한국소비자평가 우수공인중개사 4회 연속.',
              '', r, ld(AGENT) + ld(faq_ld))
     faqs = ''.join(f'<details{"" if i else " open"}><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for i, (q, a) in enumerate(FAQ))
+    byn = {x['n']: x for x in B}
+    picks = ''.join(row(byn[n], r) for n in HOME_PICK)
     body = f'''<body>
 {header(r)}
 <main>
-<div class="hero"><div class="w">
- <div class="yr"><b>11</b><span>년<small>군산부동산 경력<br>대표 공인중개사 유주희</small></span></div>
- <h1>현장에서<br>답을 찾는 다모아</h1>
- <p>살 때부터 팔 때까지 같이 생각합니다. 군산 전지역 아파트와 상가를 대표가 직접 안내해요. 퇴근 후 저녁 현장도 됩니다.</p>
- <div class="cta"><a class="btn b1" href="tel:01064719811">{TEL} 전화 상담</a><a class="btn b2" href="check/">계약 전 체크 보기</a></div>
+<div class="hero"><div class="w grid2">
+ <div>
+  <p class="eb">현장에서 답을 찾는 다모아</p>
+  <h1>큰 자산일수록<br><em>현장을 아는 사람</em>에게</h1>
+  <p class="sub">억대 거래는 한 번의 판단이 오래 남습니다. 군산 전지역 아파트와 상가를 대표 공인중개사가 직접 보고 직접 안내합니다.</p>
+  <div class="cred">
+   <div><span>군산부동산 경력</span><b>11년</b></div>
+   <div><span>한국소비자평가 우수공인중개사</span><b>4회 연속</b></div>
+   <div><span>KB국민은행</span><b>시세협력업체</b></div>
+  </div>
+  <div class="btns"><a class="btn f" href="tel:01064719811">상담 예약 {TEL}</a><a class="btn" href="check/">계약 전 체크 보기</a></div>
+  <p class="nt">퇴근 후 저녁 현장 안내 · 고객 상황부터 먼저 듣습니다</p>
+ </div>
+ <div class="ph"><img src="assets/office-wide.jpg" alt="군산 디오션시티푸르지오상가 군산다모아하우스 사무실" width="966" height="730"></div>
 </div></div>
-<div class="trust"><div class="w">
- <div><b>11년</b><small>군산부동산 경력</small></div>
- <div><b>4회 연속</b><small>한국소비자평가 우수공인중개사</small></div>
- <div><b>KB국민은행</b><small>시세협력업체</small></div>
- <div><b>야간 임장</b><small>사전 예약 시 저녁 안내</small></div>
-</div></div>
-<section id="b365"><div class="w">
- <h2 class="h2">현장에서 답을 찾는 365일</h2>
- <p class="lead">도장 찍기 전에 이것만 물어보세요. 11년 현장에서 챙겨온 순서를 질문 하나씩 나눠 담았어요. 집 보러 갈 때 폰으로 켜 두세요.</p>
- {cards_with_tabs(r)}
- <p class="soon">블록은 매주 하나씩 늘어나요.</p>
+<section id="b365"><div class="w nr">
+ <p class="eb">현장에서 답을 찾는 365일</p>
+ <h2 class="h2">도장 찍기 전에<br>이것만 물어보세요</h2>
+ <p class="lead">11년 현장에서 챙겨온 순서를 질문 하나씩 나눠 담았어요. 집 보러 갈 때 폰으로 켜 두세요.</p>
+ <div class="list">{picks}</div>
+ <a class="more" href="check/">{len(B)}개 전부 보기 →</a>
 </div></section>
 <section class="me" id="about"><div class="w">
- <img src="assets/profile.jpg" alt="군산다모아하우스 대표 공인중개사 유주희" width="420" height="420">
+ <div><p class="eb">대표 공인중개사</p><img src="assets/profile.jpg" alt="군산다모아하우스 대표 공인중개사 유주희" width="112" height="112"></div>
  <div>
   <h2 class="h2">군산에서 11년<br>현장만 다녔습니다</h2>
   <p class="lead" style="margin:0">지인의 지인 소개로 운영되는 사무실이에요. 소개로 오시는 분이 더 많습니다.</p>
@@ -134,13 +142,13 @@ def home():
   <p class="quote">"나중에 팔기 어려운 아파트는<br>처음부터 권하지 않습니다."<small>군산다모아 유주희</small></p>
  </div>
 </div></section>
-<section id="faq" class="faq"><div class="w">
- <h2 class="h2">자주 묻는 질문</h2>
- <p class="lead">상담 때 제일 많이 듣는 질문이에요.</p>
+<section id="faq" class="faq"><div class="w nr">
+ <p class="eb">자주 묻는 질문</p>
+ <h2 class="h2">상담 때 제일 많이<br>듣는 질문</h2>
  {faqs}
 </div></section>
-<section style="padding-top:0"><div class="w">
- <h2 class="h2" style="font-size:clamp(26px,4vw,36px)">매물은 여기서 제일 먼저</h2>
+<section><div class="w nr">
+ <p class="eb">매물은 여기서 먼저</p>
  <div class="ch">
   <a href="https://blog.naver.com/soso9815"><b>네이버 블로그</b><span>매물 · 계약후기 · 11년째 운영</span></a>
   <a href="https://www.instagram.com/damoa_9811/"><b>인스타그램</b><span>매물 릴스 · 군산 정보</span></a>
@@ -199,17 +207,17 @@ def block(b):
     body = f'''<body>
 {header(r, True)}
 <main>
-<div class="dt"><div class="w">
+<div class="dt"><div class="w nr">
  <a class="back" href="{r}check/">← 현장에서 답을 찾는 365일</a>
  <div class="n">365일 · {b["n"]:02d} · {b["cat"]}</div>
  <h1>{esc(b["q"])}</h1>
  <div class="ans"><small>바로 답</small>{esc(b["a"])}</div>
 </div></div>
-<section style="padding-top:20px"><div class="w body">
+<section style="padding-top:20px;border:0"><div class="w nr body">
  {secs}
  {ask}
  {field}
- <a class="btn b1 wide" href="tel:01064719811">이 집 괜찮은지 물어보기 {TEL}</a>
+ <a class="btn f wide" href="tel:01064719811">이 집 괜찮은지 물어보기 {TEL}</a>
  <h2>같이 보면 좋은 블록</h2>
  <div class="rel">{rel}</div>
  <div class="pn">{pn}</div>
@@ -233,12 +241,12 @@ def listing():
     body = f'''<body>
 {header(r, True)}
 <main>
-<div class="dt"><div class="w">
+<div class="dt"><div class="w nr">
  <a class="back" href="{r}">← 홈</a>
  <h1>현장에서<br>답을 찾는 365일</h1>
  <div class="ans"><small>군산 집 계약 전 체크</small>팔기 어려운 집은 처음부터 권하지 않습니다. 내 예산부터 도장 찍기 전 마지막 확인까지 군산다모아 유주희가 현장에서 챙기는 순서 그대로예요.</div>
 </div></div>
-<section style="padding-top:28px"><div class="w">
+<section style="padding-top:28px;border:0"><div class="w nr">
  {cards_with_tabs(r)}
  <p class="soon">블록은 매주 하나씩 늘어나요.</p>
 </div></section>
@@ -263,6 +271,6 @@ write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="htt
       ''.join(f'<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
 write('404.html', head('페이지를 찾을 수 없어요 | 군산다모아하우스', '군산다모아하우스', '404.html', '/damoa-house/', '<meta name="robots" content="noindex">') +
-      f'<body>{header("/damoa-house/", True)}<div class="dt"><div class="w"><h1>페이지를 찾을 수 없어요</h1><a class="btn b1" href="/damoa-house/">홈으로</a></div></div></body></html>')
+      f'<body>{header("/damoa-house/", True)}<div class="dt"><div class="w nr"><h1>페이지를 찾을 수 없어요</h1><a class="btn f" href="/damoa-house/">홈으로</a></div></div></body></html>')
 write('.nojekyll', '')
 print('pages', len(urls))
