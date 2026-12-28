@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://soso981500-cell.github.io/damoa-house/sitemap.xml
