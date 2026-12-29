@@ -180,6 +180,7 @@ function money(s){
 }
 function won(v){if(!v)return'';const e=Math.floor(v/10000),r=v%10000;return (e?e+'억':'')+(r?(e?' ':'')+r+'만원':(e?'':'만원'))+(e&&!r?'':'')}
 function parse(t){
+  t=t.replace(/(\d),(?=\d{3}(?!\d))/g,'$1');
   const o={cx:preset,dongho:'',type:'',price:'',opt:'',move:'',size:'',tel:''};
   for(const[r,n]of CX)if(r.test(t)){o.cx=n;break}
   const dg=t.match(/(\d{3,4})\s*동/),ho=t.match(/(\d{3,4})\s*호/);
