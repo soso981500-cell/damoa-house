@@ -269,7 +269,7 @@ write('index.html', open(os.path.join(os.path.dirname(os.path.abspath(__file__))
 write('check/index.html', listing())
 for b in B:
     write(f'check/{b["slug"]}/index.html', block(b))
-urls = [BASE, BASE + 'check/'] + [BASE + f'check/{b["slug"]}/' for b in B]
+urls = [BASE, BASE + 'check/', BASE + 'buy/', BASE + 'sell/'] + [BASE + f'check/{b["slug"]}/' for b in B]
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       ''.join(f'<url><loc>{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in urls) + '</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
