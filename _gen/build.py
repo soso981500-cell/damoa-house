@@ -1,3 +1,4 @@
+import os
 import json, os, re, sys, datetime
 sys.path.insert(0, os.path.dirname(__file__))
 from data import B
@@ -264,7 +265,7 @@ def write(rel, txt):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w', encoding='utf-8').write(txt)
 
-write('index.html', home())
+write('index.html', open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'home.html'),encoding='utf-8').read())  # 2026-12-29 홈은 home.html 그대로 (어두운 사무실 전경 버전)
 write('check/index.html', listing())
 for b in B:
     write(f'check/{b["slug"]}/index.html', block(b))
